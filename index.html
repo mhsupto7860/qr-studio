@@ -89,8 +89,18 @@ function getPayload(){
   if (!['WPA','WEP','NOPASS'].includes(security)) return '';
   return 'WIFI:T:' + security + ';S:' + escapeWifi(parts[0]) + ';P:' + escapeWifi(parts[1]) + ';;';
  }
- if (currentType === 'whatsapp') {const parts=value.split('|');const number=(parts.shift()||'').replace(/\\D/g,'');if(number.length<8||number.length>15)return '';return 'https://wa.me/'+number+(parts.length?'?text='+encodeURIComponent(parts.join('|').trim()):'')}
- if (currentType === 'vcard') {const p=value.split('|').map(x=>x.trim());if(!p[0])return '';const esc=s=>s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\\r?\\n/g,'\\n');return 'BEGIN:VCARD\\nVERSION:3.0\\nFN:'+esc(p[0])+(p[1]?'\\nTEL;TYPE=CELL:'+esc(p[1]):'')+(p[2]?'\\nEMAIL:'+esc(p[2]):'')+(p[3]?'\\nORG:'+esc(p[3]):'')+'\\nEND:VCARD'}
+ if (currentType === 'whatsapp') {
+  const parts=value.split('|'),number=(parts.shift()||'').replace(/\D/g,'');
+  if(number.length<8||number.length>15)return '';
+  return 'https://wa.me/'+number+(parts.length?'?text='+encodeURIComponent(parts.join('|').trim()):'');
+ }
+ if (currentType === 'vcard') {
+  const p=value.split('|').map(x=>x.trim());
+  if(!p[0])return '';
+  const esc=x=>x.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+  if(p[2]&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p[2]))return '';
+  return 'BEGIN:VCARD\nVERSION:3.0\nFN:'+esc(p[0])+(p[1]?'\nTEL;TYPE=CELL:'+esc(p[1]):'')+(p[2]?'\nEMAIL:'+esc(p[2]):'')+(p[3]?'\nORG:'+esc(p[3]):'')+'\nEND:VCARD';
+ }
  if (currentType === 'sms') {const p=value.split('|'),number=(p.shift()||'').trim();if(!number)return '';return 'SMSTO:'+number+':'+p.join('|').trim()}
  if (currentType === 'location') {const p=value.split('|').map(x=>Number(x.trim()));if(p.length!==2||!Number.isFinite(p[0])||!Number.isFinite(p[1])||p[0]<-90||p[0]>90||p[1]<-180||p[1]>180)return '';return 'https://www.google.com/maps?q='+p[0]+','+p[1]}
  return value;
