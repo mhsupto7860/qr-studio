@@ -61,7 +61,8 @@ body[data-theme="dark"] .theme-toggle{background:var(--surface);color:var(--ink)
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
-let currentType = 'url', matrix = null, logoData = null, debounce = null, enginePromise = null;\nconst HISTORY_KEY='qr-studio-history-v1', THEME_KEY='qr-studio-theme-v1';
+let currentType = 'url', matrix = null, logoData = null, debounce = null, enginePromise = null;
+const HISTORY_KEY='qr-studio-history-v1', THEME_KEY='qr-studio-theme-v1';
 const configs = {
  url:{label:'Website URL',placeholder:'https://example.com',hint:'Enter a full URL, including https://'},
  text:{label:'Your text',placeholder:'Type anything you want to share...',hint:'Plain text is encoded directly into your QR code.'},
