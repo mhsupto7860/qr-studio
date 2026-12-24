@@ -52,7 +52,7 @@ body[data-theme="dark"] .theme-toggle{background:var(--surface);color:var(--ink)
 </section>
 <section class="panel preview" aria-labelledby="preview-title"><div class="preview-heading"><h2 class="panel-title" id="preview-title">Your QR code</h2><span class="live">● LIVE PREVIEW</span></div>
 <div class="stage"><div class="qr-card"><div id="placeholder" class="empty">Your QR code will appear here</div><canvas id="qrCanvas" width="800" height="800" hidden aria-label="Generated QR code"></canvas></div></div>
-<p class="caption">Scan with your phone camera to test it before sharing.</p><div class="downloads"><button class="btn primary" id="png" type="button" disabled>↓ Download PNG</button><button class="btn secondary" id="svg" type="button" disabled>↓ Download SVG</button></div><div class="privacy">Your content stays in your browser. Nothing is uploaded.</div>
+<p class="caption">Scan with your phone camera to test it before sharing.</p><div class="downloads"><button class="btn primary" id="png" type="button" disabled>↓ Download PNG</button><button class="btn secondary" id="svg" type="button" disabled>↓ Download SVG</button><button class="btn secondary" id="share" type="button" disabled>↗ Share QR</button><button class="btn secondary" id="copyContent" type="button" disabled>▣ Copy content</button></div><div class="privacy">Your content stays in your browser. Nothing is uploaded.</div>
 <div class="history"><div class="history-head"><h3 class="history-title">Recent QR codes</h3><button class="clear-history" id="clearHistory" type="button">Clear history</button></div><div class="history-list" id="historyList"><div class="history-empty">Your recent QR codes will appear here.</div></div></div>
 </section></div></main>
 <footer class="footer">QR Studio · Free to use · Made for everyone</footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -112,7 +112,7 @@ function draw(){
 function generate(){
  const data=getPayload();if(!data){const tips={wifi:'Enter Wi-Fi as name | password | WPA.',whatsapp:'Enter WhatsApp number with country code, then | message.',vcard:'Enter name | phone | email | organization.',sms:'Enter phone number | message.',location:'Enter valid latitude | longitude.'};toast(tips[currentType]||'Please enter valid content.');return false}
  if(typeof window.qrcode!=='function'){setStatus('QR engine did not load. Refresh the page and try again.');return false}
- try{const next=window.qrcode(0,$('ecc').value);next.addData(data);next.make();matrix=next;draw();$('png').disabled=false;$('svg').disabled=false;setStatus('Your QR code is ready.');saveHistory();return true}
+ try{const next=window.qrcode(0,$('ecc').value);next.addData(data);next.make();matrix=next;draw();$('png').disabled=false;$('svg').disabled=false;$('share').disabled=false;$('copyContent').disabled=false;setStatus('Your QR code is ready.');saveHistory();return true}
  catch(error){setStatus('Could not generate this QR code. Try shorter content.');return false}
 }
 function svgMarkup(){
@@ -123,7 +123,7 @@ function svgMarkup(){
 }
 function download(blob,name){const url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download=name;document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1200)}
 function redrawIfReady(){if(matrix)draw()}
-$('tabs').addEventListener('click',event=>{const button=event.target.closest('button[data-type]');if(!button)return;currentType=button.dataset.type;document.querySelectorAll('.tab').forEach(tab=>tab.setAttribute('aria-pressed',String(tab===button)));$('contentLabel').textContent=configs[currentType].label;$('content').placeholder=configs[currentType].placeholder;$('contentHint').textContent=configs[currentType].hint;$('content').value='';setStatus('');matrix=null;$('png').disabled=true;$('svg').disabled=true;$('qrCanvas').hidden=true;$('placeholder').hidden=false});
+$('tabs').addEventListener('click',event=>{const button=event.target.closest('button[data-type]');if(!button)return;currentType=button.dataset.type;document.querySelectorAll('.tab').forEach(tab=>tab.setAttribute('aria-pressed',String(tab===button)));$('contentLabel').textContent=configs[currentType].label;$('content').placeholder=configs[currentType].placeholder;$('contentHint').textContent=configs[currentType].hint;$('content').value='';setStatus('');matrix=null;$('png').disabled=true;$('svg').disabled=true;$('share').disabled=true;$('copyContent').disabled=true;$('qrCanvas').hidden=true;$('placeholder').hidden=false});
 $('generate').addEventListener('click',generate);
 ['fg','bg','size','qrStyle'].forEach(id=>$(id).addEventListener('input',redrawIfReady));
 $('preset').addEventListener('change',()=>{const presets={classic:['#171a2b','#ffffff'],violet:['#4b35c5','#ffffff'],ocean:['#075985','#e0f2fe'],forest:['#14532d','#f0fdf4'],sunset:['#9a3412','#fff7ed']};const p=presets[$('preset').value];if(p){$('fg').value=p[0];$('bg').value=p[1];redrawIfReady()}});
@@ -132,6 +132,9 @@ $('content').addEventListener('input',()=>{clearTimeout(debounce);debounce=setTi
 $('logo').addEventListener('change',event=>{const file=event.target.files[0];if(!file){logoData=null;redrawIfReady();return}if(file.size>3*1024*1024){toast('Choose a logo smaller than 3 MB.');event.target.value='';return}if(!file.type.startsWith('image/')){toast('Please choose an image file.');event.target.value='';return}const reader=new FileReader();reader.onload=()=>{logoData=reader.result;redrawIfReady()};reader.onerror=()=>toast('Could not read that image.');reader.readAsDataURL(file)});
 $('png').addEventListener('click',()=>{if(!matrix)return;draw();$('qrCanvas').toBlob(blob=>{if(blob)download(blob,'qr-studio.png');else toast('PNG export failed. Try again.')},'image/png')});
 $('svg').addEventListener('click',()=>{if(matrix)download(new Blob([svgMarkup()],{type:'image/svg+xml;charset=utf-8'}),'qr-studio.svg')});
+$('copyContent').addEventListener('click',async()=>{const data=getPayload();if(!data)return;try{await navigator.clipboard.writeText(data);toast('QR content copied.')}catch(error){toast('Clipboard access is unavailable in this browser.')}});
+$('share').addEventListener('click',async()=>{if(!matrix)return;draw();try{const blob=await new Promise(resolve=>$('qrCanvas').toBlob(resolve,'image/png'));if(!blob){toast('Could not prepare the QR image.');return}const file=new File([blob],'qr-studio.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:'My QR code',text:'Created with QR Studio',files:[file]});return}if(navigator.share){await navigator.share({title:'My QR code',text:getPayload()});return}toast('Sharing is not supported here. Download the PNG instead.')}catch(error){if(error&&error.name!=='AbortError')toast('Could not share from this browser.')}});
+
 $('themeToggle').addEventListener('click',()=>setTheme(document.body.dataset.theme==='dark'?'light':'dark'));
 $('clearHistory').addEventListener('click',()=>{try{localStorage.removeItem(HISTORY_KEY)}catch(e){}renderHistory();toast('History cleared.')});
 try{setTheme(localStorage.getItem(THEME_KEY)==='dark'?'dark':'light')}catch(e){setTheme('light')}
