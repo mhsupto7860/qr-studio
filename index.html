@@ -132,7 +132,15 @@ function svgMarkup(){
  let logo='';if(logoData){const side=total*.18,x=(total-side)/2,y=(total-side)/2;logo='<rect x="'+(x-.12)+'" y="'+(y-.12)+'" width="'+(side+.24)+'" height="'+(side+.24)+'" rx=".16" fill="'+bg+'"/><image href="'+logoData+'" x="'+x+'" y="'+y+'" width="'+side+'" height="'+side+'" preserveAspectRatio="xMidYMid meet"/>'}
  const px=$('size').value;return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+total+' '+total+'" width="'+px+'" height="'+px+'" shape-rendering="crispEdges"><rect width="'+total+'" height="'+total+'" fill="'+bg+'"/><g fill="'+fg+'">'+path+'</g>'+logo+'</svg>';
 }
-function download(blob,name){const url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download=name;document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1200)}
+function download(blob,name){
+ if(!blob||!blob.size){toast('Download could not be prepared. Please generate the QR again.');return}
+ const url=URL.createObjectURL(blob),anchor=document.createElement('a');
+ anchor.href=url;anchor.download=name;anchor.rel='noopener';anchor.style.display='none';
+ document.body.appendChild(anchor);
+ try{anchor.click();toast('Download started: '+name)}
+ catch(error){window.open(url,'_blank','noopener');toast('If the download did not start, save the opened file.')}
+ setTimeout(()=>{anchor.remove();URL.revokeObjectURL(url)},60000)
+}
 function redrawIfReady(){if(matrix)draw()}
 $('tabs').addEventListener('click',event=>{const button=event.target.closest('button[data-type]');if(!button)return;currentType=button.dataset.type;document.querySelectorAll('.tab').forEach(tab=>tab.setAttribute('aria-pressed',String(tab===button)));$('contentLabel').textContent=configs[currentType].label;$('content').placeholder=configs[currentType].placeholder;$('contentHint').textContent=configs[currentType].hint;$('content').value='';setStatus('');matrix=null;$('png').disabled=true;$('svg').disabled=true;$('share').disabled=true;$('copyContent').disabled=true;$('qrCanvas').hidden=true;$('placeholder').hidden=false});
 $('generate').addEventListener('click',generate);
@@ -142,8 +150,8 @@ $('preset').addEventListener('change',()=>{const presets={classic:['#171a2b','#f
 $('ecc').addEventListener('change',()=>{if(matrix)generate()});
 $('content').addEventListener('input',()=>{clearTimeout(debounce);debounce=setTimeout(()=>{if(matrix)generate()},350)});
 $('logo').addEventListener('change',event=>{const file=event.target.files[0];if(!file){logoData=null;logoImage=null;redrawIfReady();return}if(file.size>3*1024*1024){toast('Choose a logo smaller than 3 MB.');event.target.value='';logoData=null;logoImage=null;redrawIfReady();return}if(!file.type.startsWith('image/')){toast('Please choose an image file.');event.target.value='';logoData=null;logoImage=null;redrawIfReady();return}const reader=new FileReader();reader.onload=()=>{logoData=reader.result;const image=new Image();image.onload=()=>{logoImage=image;redrawIfReady()};image.onerror=()=>{logoData=null;logoImage=null;toast('Could not load that logo. Choose another image.')};image.src=logoData};reader.onerror=()=>toast('Could not read that image.');reader.readAsDataURL(file)});
-$('png').addEventListener('click',()=>{if(!matrix)return;draw();$('qrCanvas').toBlob(blob=>{if(blob)download(blob,'qr-studio.png');else toast('PNG export failed. Try again.')},'image/png')});
-$('svg').addEventListener('click',()=>{if(matrix)download(new Blob([svgMarkup()],{type:'image/svg+xml;charset=utf-8'}),'qr-studio.svg')});
+$('png').addEventListener('click',()=>{if(!matrix){toast('Generate a QR code first.');return}draw();const canvas=$('qrCanvas');if(canvas.toBlob){canvas.toBlob(blob=>download(blob,'qr-studio.png'),'image/png')}else{try{const data=canvas.toDataURL('image/png'),a=document.createElement('a');a.href=data;a.download='qr-studio.png';document.body.appendChild(a);a.click();a.remove();toast('PNG download started.')}catch(error){toast('PNG export is not supported in this browser.')}}});
+$('svg').addEventListener('click',()=>{if(!matrix){toast('Generate a QR code first.');return}try{const source='<?xml version="1.0" encoding="UTF-8"?>\n'+svgMarkup();download(new Blob([source],{type:'image/svg+xml;charset=utf-8'}),'qr-studio.svg')}catch(error){toast('SVG export failed. Please try again.')}});
 
 $('copyContent').addEventListener('click',async()=>{const data=getPayload();if(!data)return;try{await navigator.clipboard.writeText(data);toast('QR content copied.')}catch(error){toast('Clipboard access is unavailable in this browser.')}});
 $('share').addEventListener('click',async()=>{if(!matrix)return;draw();try{const blob=await new Promise(resolve=>$('qrCanvas').toBlob(resolve,'image/png'));if(!blob){toast('Could not prepare the QR image.');return}const file=new File([blob],'qr-studio.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:'My QR code',text:'Created with QR Studio',files:[file]});return}if(navigator.share){await navigator.share({title:'My QR code',text:getPayload()});return}toast('Sharing is not supported here. Download the PNG instead.')}catch(error){if(error&&error.name!=='AbortError')toast('Could not share from this browser.')}});
