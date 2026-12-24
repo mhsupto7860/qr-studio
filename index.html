@@ -62,7 +62,7 @@ body[data-theme="dark"] .theme-toggle{background:var(--surface);color:var(--ink)
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
-let currentType = 'url', matrix = null, logoData = null, debounce = null, enginePromise = null;
+let currentType = 'url', matrix = null, logoData = null, logoImage = null, debounce = null, enginePromise = null;
 const HISTORY_KEY='qr-studio-history-v1', THEME_KEY='qr-studio-theme-v1';
 const configs = {
  url:{label:'Website URL',placeholder:'https://example.com',hint:'Enter a full URL, including https://'},
@@ -107,7 +107,7 @@ function draw(){
  canvas.width=size;canvas.height=size;ctx.fillStyle=$('bg').value;ctx.fillRect(0,0,size,size);ctx.fillStyle=$('fg').value;
  for(let row=0;row<count;row++) for(let col=0;col<count;col++) if(matrix.isDark(row,col)){const x=(col+quiet)*unit,y=(row+quiet)*unit,w=Math.ceil(unit),style=$('qrStyle').value;if(style==='dots'){ctx.beginPath();ctx.arc(x+unit/2,y+unit/2,Math.max(1,unit*.43),0,Math.PI*2);ctx.fill()}else if(style==='rounded'&&ctx.roundRect){ctx.beginPath();ctx.roundRect(x,y,w,w,Math.max(1,unit*.22));ctx.fill()}else ctx.fillRect(Math.floor(x),Math.floor(y),w,w)}
  $('placeholder').hidden=true;canvas.hidden=false;
- if(logoData){const image=new Image();image.onload=()=>{const side=size*.18,x=(size-side)/2,y=(size-side)/2;ctx.fillStyle=$('bg').value;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-9,y-9,side+18,side+18,12);else ctx.rect(x-9,y-9,side+18,side+18);ctx.fill();ctx.drawImage(image,x,y,side,side)};image.onerror=()=>toast('The selected logo could not be loaded.');image.src=logoData}
+ if(logoImage){const side=size*.18,x=(size-side)/2,y=(size-side)/2;ctx.fillStyle=$('bg').value;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-9,y-9,side+18,side+18,12);else ctx.rect(x-9,y-9,side+18,side+18);ctx.fill();ctx.drawImage(logoImage,x,y,side,side)}
 }
 function generate(){
  const data=getPayload();if(!data){const tips={wifi:'Enter Wi-Fi as name | password | WPA.',whatsapp:'Enter WhatsApp number with country code, then | message.',vcard:'Enter name | phone | email | organization.',sms:'Enter phone number | message.',location:'Enter valid latitude | longitude.'};toast(tips[currentType]||'Please enter valid content.');return false}
@@ -129,7 +129,7 @@ $('generate').addEventListener('click',generate);
 $('preset').addEventListener('change',()=>{const presets={classic:['#171a2b','#ffffff'],violet:['#4b35c5','#ffffff'],ocean:['#075985','#e0f2fe'],forest:['#14532d','#f0fdf4'],sunset:['#9a3412','#fff7ed']};const p=presets[$('preset').value];if(p){$('fg').value=p[0];$('bg').value=p[1];redrawIfReady()}});
 $('ecc').addEventListener('change',()=>{if(matrix)generate()});
 $('content').addEventListener('input',()=>{clearTimeout(debounce);debounce=setTimeout(()=>{if(matrix)generate()},350)});
-$('logo').addEventListener('change',event=>{const file=event.target.files[0];if(!file){logoData=null;redrawIfReady();return}if(file.size>3*1024*1024){toast('Choose a logo smaller than 3 MB.');event.target.value='';return}if(!file.type.startsWith('image/')){toast('Please choose an image file.');event.target.value='';return}const reader=new FileReader();reader.onload=()=>{logoData=reader.result;redrawIfReady()};reader.onerror=()=>toast('Could not read that image.');reader.readAsDataURL(file)});
+$('logo').addEventListener('change',event=>{const file=event.target.files[0];if(!file){logoData=null;logoImage=null;redrawIfReady();return}if(file.size>3*1024*1024){toast('Choose a logo smaller than 3 MB.');event.target.value='';logoData=null;logoImage=null;redrawIfReady();return}if(!file.type.startsWith('image/')){toast('Please choose an image file.');event.target.value='';logoData=null;logoImage=null;redrawIfReady();return}const reader=new FileReader();reader.onload=()=>{logoData=reader.result;const image=new Image();image.onload=()=>{logoImage=image;redrawIfReady()};image.onerror=()=>{logoData=null;logoImage=null;toast('Could not load that logo. Choose another image.')};image.src=logoData};reader.onerror=()=>toast('Could not read that image.');reader.readAsDataURL(file)});
 $('png').addEventListener('click',()=>{if(!matrix)return;draw();$('qrCanvas').toBlob(blob=>{if(blob)download(blob,'qr-studio.png');else toast('PNG export failed. Try again.')},'image/png')});
 $('svg').addEventListener('click',()=>{if(matrix)download(new Blob([svgMarkup()],{type:'image/svg+xml;charset=utf-8'}),'qr-studio.svg')});
 $('copyContent').addEventListener('click',async()=>{const data=getPayload();if(!data)return;try{await navigator.clipboard.writeText(data);toast('QR content copied.')}catch(error){toast('Clipboard access is unavailable in this browser.')}});
