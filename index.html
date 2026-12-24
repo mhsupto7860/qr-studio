@@ -57,6 +57,7 @@ body[data-theme="dark"] .theme-toggle{background:var(--surface);color:var(--ink)
 </section></div></main>
 <footer class="footer">QR Studio · Free to use · Made for everyone</footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="./qrcode.js"></script>
 <script>
 (() => {
 'use strict';
@@ -100,16 +101,9 @@ function draw(){
  $('placeholder').hidden=true;canvas.hidden=false;
  if(logoData){const image=new Image();image.onload=()=>{const side=size*.18,x=(size-side)/2,y=(size-side)/2;ctx.fillStyle=$('bg').value;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-9,y-9,side+18,side+18,12);else ctx.rect(x-9,y-9,side+18,side+18);ctx.fill();ctx.drawImage(image,x,y,side,side)};image.onerror=()=>toast('The selected logo could not be loaded.');image.src=logoData}
 }
-function loadQRCodeEngine(){
- if(typeof window.qrcode==='function')return Promise.resolve();
- if(enginePromise)return enginePromise;
- const sources=['https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js','https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js','https://unpkg.com/qrcode-generator@1.4.4/qrcode.js'];
- enginePromise=(async()=>{for(const src of sources){try{await new Promise((resolve,reject)=>{const script=document.createElement('script');const timer=setTimeout(()=>{script.remove();reject(new Error('timeout'))},9000);script.src=src;script.async=true;script.onload=()=>{clearTimeout(timer);resolve()};script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('load failed'))};document.head.appendChild(script)});if(typeof window.qrcode==='function')return}catch(error){}}enginePromise=null;throw new Error('QR library unavailable')})();
- return enginePromise;
-}
 function generate(){
  const data=getPayload();if(!data){toast(currentType==='wifi'?'Enter Wi-Fi details as name | password | WPA.':'Please enter content first.');return false}
- if(typeof window.qrcode!=='function'){setStatus('Loading QR engine…');loadQRCodeEngine().then(()=>{setStatus('QR engine ready.');generate()}).catch(()=>{setStatus('QR engine could not load. Check your internet connection and tap Generate again.');toast('Could not load QR engine. Please check internet.')});return false}
+ if(typeof window.qrcode!=='function'){setStatus('QR engine did not load. Refresh the page and try again.');return false}
  try{const next=window.qrcode(0,$('ecc').value);next.addData(data);next.make();matrix=next;draw();$('png').disabled=false;$('svg').disabled=false;setStatus('Your QR code is ready.');saveHistory();return true}
  catch(error){setStatus('Could not generate this QR code. Try shorter content.');return false}
 }
