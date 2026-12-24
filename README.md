@@ -1,4 +1,20 @@
-# QR Studio
+<div align="center">
+
+<img src="assets/qr-studio-banner.svg" alt="QR Studio — Create. Customize. Share." width="100%">
+
+[![Live Demo](https://img.shields.io/badge/Live-Demo-625BFA?style=for-the-badge&logo=githubpages&logoColor=white)](https://mhsupto7860.github.io/qr-studio/)
+[![HTML](https://img.shields.io/badge/HTML-Static%20App-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://github.com/mhsupto7860/qr-studio)
+[![License: MIT](https://img.shields.io/badge/License-MIT-16A34A?style=for-the-badge)](LICENSE)
+
+**A simple, privacy-first QR code generator — right in your browser.**
+
+[Launch App](https://mhsupto7860.github.io/qr-studio/) · [Report an Issue](https://github.com/mhsupto7860/qr-studio/issues) · [View Source](https://github.com/mhsupto7860/qr-studio)
+
+</div>
+
+---
+
+## About
 
 A free, browser-based QR code generator for creating clean, customizable QR codes in seconds.
 
