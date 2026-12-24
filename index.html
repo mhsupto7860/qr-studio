@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f7fb">
+<meta name="theme-color" content="#f6f7fb" id="themeColor">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QR Studio — Beautiful QR codes, made simple">
+<meta property="og:description" content="Create beautiful, customizable QR codes for links, text, email, phone and Wi-Fi. Free, fast and private.">
+<meta property="og:url" content="https://mhsupto7860.github.io/qr-studio/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23625bfa'/%3E%3Cpath d='M13 13h16v16H13zm22 0h16v16H35zM13 35h16v16H13zm24 0h5v5h-5zm9 0h5v5h-5zm-9 9h5v7h-5zm9 0h5v7h-5z' fill='white'/%3E%3C/svg%3E">
 <meta name="description" content="Create beautiful, customizable QR codes for links, text, email, phone and Wi-Fi. Free, fast and private.">
 <title>QR Studio — Beautiful QR codes, made simple</title>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
@@ -19,12 +25,18 @@ textarea,.text-input,select{width:100%;border:1px solid #dce1eb;border-radius:12
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.color-input{width:100%;height:44px;padding:4px;border:1px solid var(--line);border-radius:11px;background:#fff}.upload{display:flex;align-items:center;gap:12px;border:1px dashed #cbd2e0;border-radius:13px;padding:13px;background:#fafbfe}.upload input{max-width:100%;font-size:12px}.upload-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--brand);font-size:20px;flex:none}
 .btn{border:0;border-radius:12px;padding:12px 15px;font-size:13px;font-weight:800;transition:transform .15s,background .15s}.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--brand);color:white}.primary:hover:not(:disabled){background:var(--brand-dark)}.secondary{background:var(--soft);color:var(--brand);border:1px solid #e0deff}.generate{width:100%;margin-top:20px}.status{min-height:18px}
 .preview{position:sticky;top:92px;text-align:center}.preview-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.preview-heading .panel-title{margin:0}.live{font-size:10px;font-weight:800;letter-spacing:.5px;color:#16845f;background:#eaf8f1;padding:5px 9px;border-radius:99px}.stage{min-height:330px;display:grid;place-items:center;padding:24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#fcfcff,#f3f4fa)}.qr-card{background:#fff;padding:16px;border-radius:15px;box-shadow:0 12px 35px #202b4514;max-width:100%}#qrCanvas{display:block;width:min(250px,100%);height:auto;image-rendering:pixelated}.empty{width:240px;max-width:100%;aspect-ratio:1;display:grid;place-items:center;border:1px dashed #d2d8e4;border-radius:12px;color:#8994a8;font-size:13px;padding:20px}.caption{font-size:12px;color:var(--muted);margin:13px 0 17px}.downloads{display:grid;grid-template-columns:1fr 1fr;gap:10px}.privacy{font-size:11px;color:#8993a6;margin-top:14px}.footer{text-align:center;color:#8993a6;font-size:12px;padding:28px 12px 36px}.toast{position:fixed;z-index:10;bottom:22px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#182033;color:white;padding:11px 16px;border-radius:12px;font-size:13px;box-shadow:0 8px 28px #0002;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.theme-toggle{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;padding:8px 11px;font-weight:750;font-size:12px}
+.history{margin-top:16px;text-align:left}.history-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.history-title{font-size:13px;font-weight:800;margin:0}.clear-history{border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:700;padding:5px}.history-list{display:grid;gap:7px}.history-empty{font-size:12px;color:var(--muted);padding:12px;border:1px dashed var(--line);border-radius:10px;text-align:center}.history-item{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 10px;font-size:12px}.history-item:hover{border-color:var(--brand)}.history-dot{width:9px;height:9px;border-radius:50%;flex:none}.history-copy{min-width:0;flex:1}.history-copy strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-copy small{display:block;color:var(--muted);font-size:10px}
+body[data-theme="dark"]{color-scheme:dark;--bg:#10131d;--surface:#191e2b;--ink:#edf0fa;--muted:#a2abc0;--line:#2c3446;--soft:#29264b;--shadow:0 18px 55px #0003}
+body[data-theme="dark"] .topbar{background:#191e2beF}body[data-theme="dark"] .tab,body[data-theme="dark"] textarea,body[data-theme="dark"] .text-input,body[data-theme="dark"] select,body[data-theme="dark"] .color-input{background:#202637;color:var(--ink);border-color:var(--line)}
+body[data-theme="dark"] .upload{background:#202637;border-color:var(--line)}body[data-theme="dark"] .stage{background:linear-gradient(145deg,#202637,#171c29);border-color:var(--line)}body[data-theme="dark"] .qr-card{background:#fff}body[data-theme="dark"] .live{background:#163a31;color:#7de0b8}body[data-theme="dark"] .secondary{background:var(--soft);border-color:#3d396d;color:#c4c0ff}
+body[data-theme="dark"] .theme-toggle{background:var(--surface);color:var(--ink);border-color:var(--line)}
 @media(max-width:790px){main{margin-top:28px}.workspace{grid-template-columns:1fr}.preview{position:static}.topbar{padding:0 17px}.panel{padding:19px}.top-tag{display:none}}
 @media(max-width:430px){.grid,.downloads{grid-template-columns:1fr}.tabs{gap:6px}.tab{padding:7px 10px}.stage{min-height:290px}}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">▦</span> QR Studio</div><span class="top-tag">Free · No account · No API key</span></header>
+<header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">▦</span> QR Studio</div><div style="display:flex;align-items:center;gap:10px"><span class="top-tag">Free · No account · No API key</span><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">☾ Dark</button></div></header>
 <main>
 <section class="hero"><div class="eyebrow">Your ideas, one scan away</div><h1>Make your link<br>more memorable.</h1><p>Create custom QR codes for websites, messages, email, phone numbers and Wi-Fi. Add your brand colors and logo, then download in crisp PNG or scalable SVG.</p></section>
 <div class="workspace">
@@ -41,6 +53,7 @@ textarea,.text-input,select{width:100%;border:1px solid #dce1eb;border-radius:12
 <section class="panel preview" aria-labelledby="preview-title"><div class="preview-heading"><h2 class="panel-title" id="preview-title">Your QR code</h2><span class="live">● LIVE PREVIEW</span></div>
 <div class="stage"><div class="qr-card"><div id="placeholder" class="empty">Your QR code will appear here</div><canvas id="qrCanvas" width="800" height="800" hidden aria-label="Generated QR code"></canvas></div></div>
 <p class="caption">Scan with your phone camera to test it before sharing.</p><div class="downloads"><button class="btn primary" id="png" type="button" disabled>↓ Download PNG</button><button class="btn secondary" id="svg" type="button" disabled>↓ Download SVG</button></div><div class="privacy">Your content stays in your browser. Nothing is uploaded.</div>
+<div class="history"><div class="history-head"><h3 class="history-title">Recent QR codes</h3><button class="clear-history" id="clearHistory" type="button">Clear history</button></div><div class="history-list" id="historyList"><div class="history-empty">Your recent QR codes will appear here.</div></div></div>
 </section></div></main>
 <footer class="footer">QR Studio · Free to use · Made for everyone</footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
@@ -48,7 +61,7 @@ textarea,.text-input,select{width:100%;border:1px solid #dce1eb;border-radius:12
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
-let currentType = 'url', matrix = null, logoData = null, debounce = null;
+let currentType = 'url', matrix = null, logoData = null, debounce = null;\nconst HISTORY_KEY='qr-studio-history-v1', THEME_KEY='qr-studio-theme-v1';
 const configs = {
  url:{label:'Website URL',placeholder:'https://example.com',hint:'Enter a full URL, including https://'},
  text:{label:'Your text',placeholder:'Type anything you want to share...',hint:'Plain text is encoded directly into your QR code.'},
@@ -74,6 +87,10 @@ function getPayload(){
 }
 function toast(message){const node=$('toast');node.textContent=message;node.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>node.classList.remove('show'),2600)}
 function setStatus(message){$('status').textContent=message}
+function readHistory(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]').slice(0,8)}catch(e){return []}}
+function saveHistory(){const entry={type:currentType,content:$('content').value.trim(),fg:$('fg').value,bg:$('bg').value,ecc:$('ecc').value,at:Date.now()};let list=readHistory().filter(item=>!(item.type===entry.type&&item.content===entry.content));list.unshift(entry);try{localStorage.setItem(HISTORY_KEY,JSON.stringify(list.slice(0,8)))}catch(e){}renderHistory()}
+function renderHistory(){const list=readHistory(),root=$('historyList');root.innerHTML='';if(!list.length){root.innerHTML='<div class="history-empty">Your recent QR codes will appear here.</div>';return}list.forEach(item=>{const button=document.createElement('button');button.type='button';button.className='history-item';const dot=document.createElement('span');dot.className='history-dot';dot.style.background=item.fg;const copy=document.createElement('span');copy.className='history-copy';const strong=document.createElement('strong');strong.textContent=item.content;const small=document.createElement('small');small.textContent=(configs[item.type]?.label||'QR code')+' · '+new Date(item.at).toLocaleString();copy.append(strong,small);button.append(dot,copy);button.addEventListener('click',()=>{currentType=item.type;document.querySelectorAll('.tab').forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.type===item.type)));$('contentLabel').textContent=configs[item.type].label;$('content').placeholder=configs[item.type].placeholder;$('contentHint').textContent=configs[item.type].hint;$('content').value=item.content;$('fg').value=item.fg;$('bg').value=item.bg;$('ecc').value=item.ecc;generate();toast('Recent QR code restored.')});root.appendChild(button)})}
+function setTheme(theme){document.body.dataset.theme=theme;$('themeToggle').textContent=theme==='dark'?'☀ Light':'☾ Dark';$('themeToggle').setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');$('themeColor').content=theme==='dark'?'#10131d':'#f6f7fb';try{localStorage.setItem(THEME_KEY,theme)}catch(e){}}
 function draw(){
  if (!matrix) return;
  const canvas=$('qrCanvas'),ctx=canvas.getContext('2d'),count=matrix.getModuleCount(),size=Number($('size').value),quiet=4,unit=size/(count+quiet*2);
@@ -104,6 +121,10 @@ $('content').addEventListener('input',()=>{clearTimeout(debounce);debounce=setTi
 $('logo').addEventListener('change',event=>{const file=event.target.files[0];if(!file){logoData=null;redrawIfReady();return}if(file.size>3*1024*1024){toast('Choose a logo smaller than 3 MB.');event.target.value='';return}if(!file.type.startsWith('image/')){toast('Please choose an image file.');event.target.value='';return}const reader=new FileReader();reader.onload=()=>{logoData=reader.result;redrawIfReady()};reader.onerror=()=>toast('Could not read that image.');reader.readAsDataURL(file)});
 $('png').addEventListener('click',()=>{if(!matrix)return;draw();$('qrCanvas').toBlob(blob=>{if(blob)download(blob,'qr-studio.png');else toast('PNG export failed. Try again.')},'image/png')});
 $('svg').addEventListener('click',()=>{if(matrix)download(new Blob([svgMarkup()],{type:'image/svg+xml;charset=utf-8'}),'qr-studio.svg')});
+$('themeToggle').addEventListener('click',()=>setTheme(document.body.dataset.theme==='dark'?'light':'dark'));
+$('clearHistory').addEventListener('click',()=>{try{localStorage.removeItem(HISTORY_KEY)}catch(e){}renderHistory();toast('History cleared.')});
+try{setTheme(localStorage.getItem(THEME_KEY)==='dark'?'dark':'light')}catch(e){setTheme('light')}
+renderHistory();
 if(document.readyState==='complete')generate();else window.addEventListener('load',()=>{if($('content').value)generate()},{once:true});
 })();
 </script>
