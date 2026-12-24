@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6f7fb" id="themeColor">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="QR Studio — Beautiful QR codes, made simple">
 <meta property="og:description" content="Create beautiful, customizable QR codes for links, text, email, phone and Wi-Fi. Free, fast and private.">
@@ -154,6 +155,7 @@ $('themeToggle').addEventListener('click',()=>setTheme(document.body.dataset.the
 $('clearHistory').addEventListener('click',()=>{try{localStorage.removeItem(HISTORY_KEY)}catch(e){}renderHistory();toast('History cleared.')});
 try{setTheme(localStorage.getItem(THEME_KEY)==='dark'?'dark':'light')}catch(e){setTheme('light')}
 renderHistory();updateContrast();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}),{once:true});
 if(document.readyState==='complete')generate();else window.addEventListener('load',()=>{if($('content').value)generate()},{once:true});
 })();
 </script>
