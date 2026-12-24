@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+<title id="title">QR Studio</title>
+<desc id="desc">A purple and indigo banner with QR code artwork and the words Create. Customize. Share.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#171638"/><stop offset=".55" stop-color="#3930a5"/><stop offset="1" stop-color="#625bfa"/></linearGradient>
+  <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a5b4fc"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#090923" flood-opacity=".28"/></filter>
+</defs>
+<rect width="1200" height="360" rx="28" fill="url(#bg)"/>
+<circle cx="1040" cy="38" r="190" fill="#fff" opacity=".055"/>
+<circle cx="1100" cy="350" r="220" fill="#a5b4fc" opacity=".09"/>
+<path d="M0 285C210 220 330 390 560 310s360-120 640-42v92H0Z" fill="#fff" opacity=".045"/>
+<g transform="translate(72 70)">
+  <rect width="76" height="76" rx="22" fill="#fff" opacity=".16"/>
+  <g fill="#fff"><path d="M18 18h18v18H18zm26 0h14v14H44zM18 44h18v18H18zm28 10h7v8h-7zm12-12h8v8h-8z"/><path d="M44 38h18v5H44z" opacity=".75"/></g>
+</g>
+<text x="72" y="205" fill="#fff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="70" font-weight="750" letter-spacing="-2">QR Studio</text>
+<text x="76" y="255" fill="#e7e8ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="450">Create. Customize. Share.</text>
+<g transform="translate(815 48) rotate(7 150 130)" filter="url(#shadow)">
+  <rect x="0" y="0" width="270" height="270" rx="30" fill="#fff"/>
+  <rect x="24" y="24" width="222" height="222" rx="14" fill="#f6f5ff"/>
+  <g fill="#28235f">
+    <path d="M42 42h64v64H42zm12 12v40h40V54zM164 42h64v64h-64zm12 12v40h40V54zM42 164h64v64H42zm12 12v40h40v-40z"/>
+    <path d="M124 42h12v12h-12zm0 24h12v12h-12zm-12 24h12v12h-12zm24 12h12v12h-12zm12-48h12v12h-12zm-24 60h12v12h-12zm24 0h12v12h-12zm24 0h12v12h-12zm24 0h12v12h-12zm-48 24h12v12h-12zm24 0h12v12h-12zm24 0h12v12h-12zm-60 24h12v12h-12zm24 0h12v12h-12zm24 0h12v12h-12zm24 0h12v12h-12zm-60 24h12v12h-12zm24 0h12v12h-12zm48 0h12v12h-12z"/>
+  </g>
+  <rect x="111" y="111" width="48" height="48" rx="12" fill="#625bfa"/>
+  <path d="M124 135h22m-11-11v22" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g fill="#fff" opacity=".65"><circle cx="740" cy="80" r="5"/><circle cx="775" cy="115" r="3"/><circle cx="1120" cy="290" r="5"/><circle cx="760" cy="300" r="4"/></g>
+</svg>
