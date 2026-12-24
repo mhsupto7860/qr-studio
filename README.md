@@ -1,47 +1,33 @@
 # QR Studio
 
-A beautiful, free and customizable QR code generator. Create QR codes for websites, plain text, email, phone numbers and Wi-Fi networks — then personalize them with your colors and logo.
+A free, privacy-first QR code generator. Create and customize QR codes for websites, text, email, phone, Wi-Fi, WhatsApp, contacts, SMS and map locations.
 
-**No account. No API key. No backend.** Your content is processed locally in your browser.
+**No account, API key, backend or upload required.** QR content and logo files are processed in your browser.
 
 ## Features
+- Nine QR content types: website, text, email, phone, Wi-Fi, WhatsApp, contact card (vCard), SMS and map location.
+- Custom foreground/background colors, quick palettes and square/rounded/dot modules.
+- Optional PNG/JPG/WebP/SVG logo, up to 3 MB, with high error correction.
+- Export high-resolution PNG and scalable SVG.
+- Share QR images using the device share sheet where supported; copy encoded content.
+- Recent QR history and light/dark theme, stored locally in the browser.
+- Responsive layout for desktop and mobile.
 
-- **Five content types:** website, text, email, phone and Wi-Fi.
-- **Brand customization:** choose foreground and background colors.
-- **Logo support:** add a PNG, JPG, WebP or SVG logo (up to 3 MB).
-- **Scan reliability:** choose QR error-correction level (L, M, Q or H).
-- **Export:** download high-resolution PNG or scalable SVG.
-- **Responsive UI:** works on desktop, tablet and mobile.
-- **Privacy-first:** QR content and uploaded logos are handled client-side.
+## Input formats
+- Wi-Fi: `Network name | password | WPA` (security: WPA, WEP or nopass).
+- WhatsApp: `country code + number | optional message` (enter digits without a leading +).
+- Contact: `Full name | Phone | Email | Organization`.
+- SMS: `Phone number | optional message`.
+- Location: `latitude | longitude` (decimal degrees).
 
-## Use it
-
-1. Open [QR Studio](https://mhsupto7860.github.io/qr-studio/) after GitHub Pages is enabled, or open `index.html` locally.
-2. Select a content type and enter your information.
-3. Customize colors and optionally add a logo.
-4. Generate your QR code, scan-test it, then export PNG or SVG.
-
-### Wi-Fi format
-
-Enter values separated by vertical bars:
-
-```text
-Network name | password | WPA
-```
-
-Use `WPA`, `WEP`, or `nopass` for an open network.
+## Use
+Open [QR Studio](https://mhsupto7860.github.io/qr-studio/), choose a type, enter content, customize the design and generate. Scan-test the result before printing or sharing. Some scanner apps handle contact, SMS and Wi-Fi payloads differently.
 
 ## Development
+Static site; no build step or package installation. The QR encoder is bundled locally in `qrcode.js`, so generation does not depend on a third-party CDN. Open `index.html` through a local static web server or GitHub Pages for best browser compatibility.
 
-This is a static website. There is no build step and no package installation required. The QR encoder is loaded from the qrcode-generator CDN, so an internet connection is needed when opening the app unless the library is later bundled locally.
-
-## Deploy with GitHub Pages
-
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select **main** and **/(root)**, then save.
-4. Your site will be published at [https://mhsupto7860.github.io/qr-studio/](https://mhsupto7860.github.io/qr-studio/).
+## Deployment
+GitHub Pages publishes the `main` branch from the repository root. The custom workflow in `.github/workflows/pages.yml` also deploys the site on pushes to `main`.
 
 ## License
-
-Released under the [MIT License](LICENSE).
+MIT. See [LICENSE](LICENSE).
