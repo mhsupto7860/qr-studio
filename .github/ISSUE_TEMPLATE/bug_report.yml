@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a reproducible problem in QR Studio.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Please do not include real passwords, private keys, or other sensitive information."
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead.
+      placeholder: A clear, concise description.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open QR Studio.
+        2. Select a QR type.
+        3. Enter sample content.
+        4. Generate or export the QR code.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 131, Firefox 132, Safari 18...
+  - type: input
+    id: device
+    attributes:
+      label: Device and operating system
+      placeholder: Android 15, Windows 11, iOS 18...
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or console errors
+      description: Remove personal or sensitive information before sharing.
