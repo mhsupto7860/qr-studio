@@ -153,7 +153,14 @@ function draw(){
  canvas.width=size;canvas.height=size;ctx.fillStyle=$('bg').value;ctx.fillRect(0,0,size,size);ctx.fillStyle=$('fg').value;
  for(let row=0;row<count;row++) for(let col=0;col<count;col++) if(matrix.isDark(row,col)){const x=(col+quiet)*unit,y=(row+quiet)*unit,w=Math.ceil(unit),style=isFinder(row,col,count)?'square':$('qrStyle').value;if(style==='dots'){ctx.beginPath();ctx.arc(x+unit/2,y+unit/2,Math.max(1,unit*.43),0,Math.PI*2);ctx.fill()}else if(style==='rounded'&&ctx.roundRect){ctx.beginPath();ctx.roundRect(x,y,w,w,Math.max(1,unit*.22));ctx.fill()}else ctx.fillRect(Math.floor(x),Math.floor(y),w,w)}
  $('placeholder').hidden=true;canvas.hidden=false;
- if(logoImage){const side=size*.18,x=(size-side)/2,y=(size-side)/2;ctx.fillStyle=$('bg').value;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-9,y-9,side+18,side+18,12);else ctx.rect(x-9,y-9,side+18,side+18);ctx.fill();ctx.drawImage(logoImage,x,y,side,side)}
+ if(logoImage){
+  const box=size*.16,sourceWidth=logoImage.naturalWidth||logoImage.width,sourceHeight=logoImage.naturalHeight||logoImage.height;
+  const scale=box/Math.max(sourceWidth,sourceHeight),logoWidth=sourceWidth*scale,logoHeight=sourceHeight*scale;
+  const boxX=(size-box)/2,boxY=(size-box)/2;
+  ctx.fillStyle=$('bg').value;ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(boxX-9,boxY-9,box+18,box+18,12);else ctx.rect(boxX-9,boxY-9,box+18,box+18);
+  ctx.fill();ctx.drawImage(logoImage,(size-logoWidth)/2,(size-logoHeight)/2,logoWidth,logoHeight);
+ }
 }
 function clearPreview(message=''){
  matrix=null;
@@ -189,7 +196,7 @@ function generate(options={}){
 function svgMarkup(){
  const count=matrix.getModuleCount(),quiet=4,total=count+quiet*2,fg=$('fg').value,bg=$('bg').value,style=$('qrStyle').value;let path='';
  for(let row=0;row<count;row++)for(let col=0;col<count;col++)if(matrix.isDark(row,col)){const x=col+quiet,y=row+quiet,cellStyle=isFinder(row,col,count)?'square':style;if(cellStyle==='dots')path+='<circle cx="'+(x+.5)+'" cy="'+(y+.5)+'" r=".43"/>';else if(cellStyle==='rounded')path+='<rect x="'+x+'" y="'+y+'" width="1" height="1" rx=".22"/>';else path+='M'+x+' '+y+'h1v1h-1z';}
- let logo='';if(logoData){const side=total*.18,x=(total-side)/2,y=(total-side)/2;logo='<rect x="'+(x-.12)+'" y="'+(y-.12)+'" width="'+(side+.24)+'" height="'+(side+.24)+'" rx=".16" fill="'+bg+'"/><image href="'+logoData+'" x="'+x+'" y="'+y+'" width="'+side+'" height="'+side+'" preserveAspectRatio="xMidYMid meet"/>'}
+ let logo='';if(logoData){const side=total*.16,x=(total-side)/2,y=(total-side)/2;logo='<rect x="'+(x-.12)+'" y="'+(y-.12)+'" width="'+(side+.24)+'" height="'+(side+.24)+'" rx=".16" fill="'+bg+'"/><image href="'+logoData+'" x="'+x+'" y="'+y+'" width="'+side+'" height="'+side+'" preserveAspectRatio="xMidYMid meet"/>'}
  const px=$('size').value;return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+total+' '+total+'" width="'+px+'" height="'+px+'" role="img" aria-labelledby="qrTitle qrDescription" shape-rendering="crispEdges"><title id="qrTitle">QR code created with QR Studio</title><desc id="qrDescription">A customizable QR code. Scan with a phone camera to open its encoded content.</desc><rect width="'+total+'" height="'+total+'" fill="'+bg+'"/><g fill="'+fg+'">'+path+'</g>'+logo+'</svg>';
 }
 function download(blob,name){
