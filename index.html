@@ -80,15 +80,15 @@ const configs = {
  sms:{label:'SMS details',placeholder:'+8801XXXXXXXXX | Hello there!',hint:'Format: phone number | optional pre-filled message.'},
  location:{label:'Map coordinates',placeholder:'23.777176 | 90.399452',hint:'Format: latitude | longitude. Find coordinates in your map app.'}
 };
-function escapeWifi(value){return value.replace(/([\\\\;,:"])/g,'\\\\$1')}
-function isValidPhone(value){return /^\\+?[0-9().\\s-]{5,25}$/.test(value)&&value.replace(/\\D/g,'').length>=5}
-function isValidEmail(value){return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value)}
+function escapeWifi(value){return value.replace(/([\\;,:"])/g,'\\$1')}
+function isValidPhone(value){return /^\+?[0-9().\s-]{5,25}$/.test(value)&&value.replace(/\D/g,'').length>=5}
+function isValidEmail(value){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)}
 function getValidationMessage(){
  const value=$('content').value.trim();
  if(!value)return 'Please enter the information you want to encode.';
  if(currentType==='url'){
-  if(/^[a-z][a-z\\d+.-]*:\\/\\//i.test(value)&&!/^https?:\\/\\//i.test(value))return 'Only HTTP and HTTPS website links are supported.';
-  try{const url=new URL(/^https?:\\/\\//i.test(value)?value:'https://'+value);if(!url.hostname||!['http:','https:'].includes(url.protocol))return 'Enter a valid website address.'}catch(error){return 'Enter a valid website address, such as https://example.com.'}
+  if(/^[a-z][a-z\d+.-]*:\/\//i.test(value)&&!/^https?:\/\//i.test(value))return 'Only HTTP and HTTPS website links are supported.';
+  try{const url=new URL(/^https?:\/\//i.test(value)?value:'https://'+value);if(!url.hostname||!['http:','https:'].includes(url.protocol))return 'Enter a valid website address.'}catch(error){return 'Enter a valid website address, such as https://example.com.'}
  }
  if(currentType==='email'&&!isValidEmail(value))return 'Enter a valid email address, such as hello@example.com.';
  if(currentType==='phone'&&!isValidPhone(value))return 'Enter a valid phone number, including its country code when needed.';
@@ -99,8 +99,8 @@ function getValidationMessage(){
   if(security!=='NOPASS'&&!parts[1])return 'Enter the Wi-Fi password, or choose nopass for an open network.';
  }
  if(currentType==='whatsapp'){
-  const raw=(value.split('|')[0]||'').trim(),digits=raw.replace(/\\D/g,'');
-  if(!/^\\+?[\\d\\s().-]+$/.test(raw)||digits.length<8||digits.length>15)return 'Enter a WhatsApp number with country code (8–15 digits).';
+  const raw=(value.split('|')[0]||'').trim(),digits=raw.replace(/\D/g,'');
+  if(!/^\+?[\d\s().-]+$/.test(raw)||digits.length<8||digits.length>15)return 'Enter a WhatsApp number with country code (8–15 digits).';
  }
  if(currentType==='vcard'){
   const parts=value.split('|').map(part=>part.trim());
@@ -112,7 +112,7 @@ function getValidationMessage(){
   if(!isValidPhone(number))return 'Enter a valid phone number before the optional SMS message.';
  }
  if(currentType==='location'){
-  const parts=value.split('|').map(part=>part.trim()),numeric=/^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)$/;
+  const parts=value.split('|').map(part=>part.trim()),numeric=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
   if(parts.length!==2||!parts.every(part=>numeric.test(part)))return 'Use this format: latitude | longitude, for example 23.777176 | 90.399452.';
   const [latitude,longitude]=parts.map(Number);
   if(latitude < -90||latitude > 90||longitude < -180||longitude > 180)return 'Latitude must be between −90 and 90; longitude must be between −180 and 180.';
@@ -122,7 +122,7 @@ function getValidationMessage(){
 function getPayload(){
  const value=$('content').value.trim();
  if(!value||getValidationMessage())return '';
- if(currentType==='url'){const url=new URL(/^https?:\\/\\//i.test(value)?value:'https://'+value);return url.href}
+ if(currentType==='url'){const url=new URL(/^https?:\/\//i.test(value)?value:'https://'+value);return url.href}
  if(currentType==='email')return 'mailto:'+value;
  if(currentType==='phone')return 'tel:'+value;
  if(currentType==='wifi'){
@@ -130,12 +130,12 @@ function getPayload(){
   return 'WIFI:T:'+security+';S:'+escapeWifi(parts[0])+';P:'+escapeWifi(security==='NOPASS'?'':parts[1])+';;';
  }
  if(currentType==='whatsapp'){
-  const parts=value.split('|'),number=(parts.shift()||'').replace(/\\D/g,'');
+  const parts=value.split('|'),number=(parts.shift()||'').replace(/\D/g,'');
   return 'https://wa.me/'+number+(parts.length?'?text='+encodeURIComponent(parts.join('|').trim()):'');
  }
  if(currentType==='vcard'){
-  const parts=value.split('|').map(part=>part.trim()),escapeField=field=>field.replace(/\\\\/g,'\\\\\\\\').replace(/;/g,'\\\\;').replace(/,/g,'\\\\,').replace(/\\r?\\n/g,'\\\\n');
-  return 'BEGIN:VCARD\\nVERSION:3.0\\nFN:'+escapeField(parts[0])+(parts[1]?'\\nTEL;TYPE=CELL:'+escapeField(parts[1]):'')+(parts[2]?'\\nEMAIL:'+escapeField(parts[2]):'')+(parts[3]?'\\nORG:'+escapeField(parts[3]):'')+'\\nEND:VCARD';
+  const parts=value.split('|').map(part=>part.trim()),escapeField=field=>field.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+  return 'BEGIN:VCARD\nVERSION:3.0\nFN:'+escapeField(parts[0])+(parts[1]?'\nTEL;TYPE=CELL:'+escapeField(parts[1]):'')+(parts[2]?'\nEMAIL:'+escapeField(parts[2]):'')+(parts[3]?'\nORG:'+escapeField(parts[3]):'')+'\nEND:VCARD';
  }
  if(currentType==='sms'){const parts=value.split('|'),number=(parts.shift()||'').trim();return 'SMSTO:'+number+':'+parts.join('|').trim()}
  if(currentType==='location'){const parts=value.split('|').map(Number);return 'https://www.google.com/maps?q='+parts[0]+','+parts[1]}
